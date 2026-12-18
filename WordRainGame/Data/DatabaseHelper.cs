@@ -4,8 +4,9 @@ using System.Text;
 
 namespace WordRainGame.Data
 {
-    internal class DatabaseHelper
+    public class DatabaseHelper
     {
+        //Program.cs  == WordRainGame.Data.DatabaseHelper.Baslat(); ekelnerek ilk once burayi calistiriz
         public static void Baslat()
         {
 

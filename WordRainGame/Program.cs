@@ -11,7 +11,7 @@ namespace WordRainGame
             // To customize application configuration such as set high DPI settings or default font,
             // see https://aka.ms/applicationconfiguration.
             ApplicationConfiguration.Initialize();
-            WordRainGame.Data.DatabaseHelper.Baslat();
+            WordRainGame.Data.DatabaseHelper.Baslat(); // Ilk once bu fonksiyonu baslatiyoruz.
             Application.Run(new WordRainGame.Forms.FormGiris());
         }
     }
