@@ -3,6 +3,7 @@ using Microsoft.Data.Sqlite;
 using System;
 using System.Collections.Generic;
 using System.Data;
+using System.Diagnostics;
 using System.IO;
 using System.Security.Cryptography;
 using System.Text;
@@ -150,7 +151,7 @@ namespace WordRainGame.Data
             cmd.ExecuteNonQuery();
         }
 
-        public static int kullaniciSkoru(int kullaniciId)
+        public static int KullaniciRekorGetir(int kullaniciId)
         {
             using var conn = new SqliteConnection(ConnectionString);
             conn.Open();
@@ -184,8 +185,8 @@ namespace WordRainGame.Data
                     UlasilanSeviye = reader.GetInt32(2),
                     tarih = reader.GetString(3)
                 });
-                return liste;
             }
+            return liste;
         }
 
 
@@ -193,10 +194,31 @@ namespace WordRainGame.Data
 
         public static List<SkorKaydi> KullaniciSkorlariniGetir(int kullaniciId)
         {
+            var liste = new List<SkorKaydi>();
+            using var conn = new SqliteConnection(ConnectionString);
+            conn.Open();
+            string sql = @"
+                SELECT k.KullaniciAdi, s.Skor, s.UlasilanSeviye, s.Tarih
+                FROM Skorlar s
+                INNER JOIN Kullanicilar k ON s.KullaniciId = k.Id
+                WHERE s.KullaniciId = @u
+                ORDER BY s.Id DESC";
+            using var cmd = new SqliteCommand(sql, conn);
+            cmd.Parameters.AddWithValue("@u", kullaniciId);
 
+            using var reader = cmd.ExecuteReader();
+            while (reader.Read())
+            {
+                liste.Add(new SkorKaydi
+                {
+                    OyuncuAdi = reader.GetString(0),
+                    Skor = reader.GetInt32(1),
+                    UlasilanSeviye = reader.GetInt32(2),
+                    tarih = reader.GetString(3)
+                });
+            }
+            return liste;
         }
-
-
 
 
 
@@ -219,7 +241,7 @@ namespace WordRainGame.Data
 
         }
 
-
+        //Kelimeler getir ekle sil fonksiyonalri eklenecektir....
 
 
 
