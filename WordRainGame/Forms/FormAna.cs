@@ -10,7 +10,7 @@ namespace WordRainGame.Forms
 {
     public partial class FormAna : Form
     {
-        public FormAna()
+        public FormAna(Models.OturumBilgisi oturum) //oturum args yerlestiriyoruz..
         {
             InitializeComponent();
         }
