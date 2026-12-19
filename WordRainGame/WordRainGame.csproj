@@ -10,7 +10,9 @@
 
   <ItemGroup>
     <PackageReference Include="DevExpress.DataVisualization.Core" Version="26.2.3" />
+    <PackageReference Include="Microsoft.Data.Sqlite" Version="11.0.1" />
     <PackageReference Include="SQLite" Version="3.55.0" />
+    <PackageReference Include="WinForms.DataVisualization" Version="1.10.2" />
   </ItemGroup>
 
   <ItemGroup>
