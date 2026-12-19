@@ -93,12 +93,12 @@ namespace WordRainGame.Forms
 
                 //Kullanici yi giris yap kismina yonlendirip adini dolduralim..
                 txtGirisKadi.Text = kadi;
-                txtGirisSifre.Clear();
-                txtKayitKadi.Clear();
-                txtKayitSifre.Clear();
-                txtKayitSifreTekrar.Clear();
+                txtGSifre.Clear();
+                txtKKadi.Clear();
+                txtKSifre.Clear();
+                txtKSifreTekrar.Clear();
                 TabControlGiris.SelectedTab = tabGiris;
-                txtGirisSifre.Focus();
+                txtGSifre.Focus();
             }
             else
             {

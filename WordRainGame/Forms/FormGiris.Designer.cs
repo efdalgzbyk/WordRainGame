@@ -28,41 +28,41 @@
         /// </summary>
         private void InitializeComponent()
         {
-            tabsecim = new TabControl();
+            TabControlGiris = new TabControl();
             tabGiris = new TabPage();
-            Girisbtn = new TextBox();
+            txtGSifre = new TextBox();
+            txtGirisYap = new TextBox();
             btnGiris = new Button();
             txtGirisSifre = new Label();
             txtGirisKadi = new Label();
             tabKayit = new TabPage();
-            textBox3 = new TextBox();
+            txtKSifreTekrar = new TextBox();
             txtKayitSifreTekrar = new Label();
             txtKayitSifre = new Label();
             txtKayitKadi = new Label();
             Kayitolbtn = new Button();
-            textBox2 = new TextBox();
-            textBox1 = new TextBox();
-            lblKayit = new TextBox();
-            tabsecim.SuspendLayout();
+            txtKSifre = new TextBox();
+            txtKKadi = new TextBox();
+            TabControlGiris.SuspendLayout();
             tabGiris.SuspendLayout();
             tabKayit.SuspendLayout();
             SuspendLayout();
             // 
-            // tabsecim
+            // TabControlGiris
             // 
-            tabsecim.Controls.Add(tabGiris);
-            tabsecim.Controls.Add(tabKayit);
-            tabsecim.Dock = DockStyle.Fill;
-            tabsecim.Location = new Point(0, 0);
-            tabsecim.Name = "tabsecim";
-            tabsecim.SelectedIndex = 0;
-            tabsecim.Size = new Size(404, 321);
-            tabsecim.TabIndex = 0;
+            TabControlGiris.Controls.Add(tabGiris);
+            TabControlGiris.Controls.Add(tabKayit);
+            TabControlGiris.Dock = DockStyle.Fill;
+            TabControlGiris.Location = new Point(0, 0);
+            TabControlGiris.Name = "TabControlGiris";
+            TabControlGiris.SelectedIndex = 0;
+            TabControlGiris.Size = new Size(404, 321);
+            TabControlGiris.TabIndex = 0;
             // 
             // tabGiris
             // 
-            tabGiris.Controls.Add(lblKayit);
-            tabGiris.Controls.Add(Girisbtn);
+            tabGiris.Controls.Add(txtGSifre);
+            tabGiris.Controls.Add(txtGirisYap);
             tabGiris.Controls.Add(btnGiris);
             tabGiris.Controls.Add(txtGirisSifre);
             tabGiris.Controls.Add(txtGirisKadi);
@@ -74,12 +74,19 @@
             tabGiris.Text = "Giris yap";
             tabGiris.UseVisualStyleBackColor = true;
             // 
-            // Girisbtn
+            // txtGSifre
             // 
-            Girisbtn.Location = new Point(155, 47);
-            Girisbtn.Name = "Girisbtn";
-            Girisbtn.Size = new Size(100, 23);
-            Girisbtn.TabIndex = 3;
+            txtGSifre.Location = new Point(155, 95);
+            txtGSifre.Name = "txtGSifre";
+            txtGSifre.Size = new Size(100, 23);
+            txtGSifre.TabIndex = 4;
+            // 
+            // txtGirisYap
+            // 
+            txtGirisYap.Location = new Point(155, 47);
+            txtGirisYap.Name = "txtGirisYap";
+            txtGirisYap.Size = new Size(100, 23);
+            txtGirisYap.TabIndex = 3;
             // 
             // btnGiris
             // 
@@ -111,13 +118,13 @@
             // 
             // tabKayit
             // 
-            tabKayit.Controls.Add(textBox3);
+            tabKayit.Controls.Add(txtKSifreTekrar);
             tabKayit.Controls.Add(txtKayitSifreTekrar);
             tabKayit.Controls.Add(txtKayitSifre);
             tabKayit.Controls.Add(txtKayitKadi);
             tabKayit.Controls.Add(Kayitolbtn);
-            tabKayit.Controls.Add(textBox2);
-            tabKayit.Controls.Add(textBox1);
+            tabKayit.Controls.Add(txtKSifre);
+            tabKayit.Controls.Add(txtKKadi);
             tabKayit.Location = new Point(4, 24);
             tabKayit.Name = "tabKayit";
             tabKayit.Padding = new Padding(3);
@@ -126,13 +133,13 @@
             tabKayit.Text = "Kayit ol";
             tabKayit.UseVisualStyleBackColor = true;
             // 
-            // textBox3
+            // txtKSifreTekrar
             // 
-            textBox3.Location = new Point(148, 135);
-            textBox3.Name = "textBox3";
-            textBox3.Size = new Size(100, 23);
-            textBox3.TabIndex = 6;
-            textBox3.UseSystemPasswordChar = true;
+            txtKSifreTekrar.Location = new Point(148, 135);
+            txtKSifreTekrar.Name = "txtKSifreTekrar";
+            txtKSifreTekrar.Size = new Size(100, 23);
+            txtKSifreTekrar.TabIndex = 6;
+            txtKSifreTekrar.UseSystemPasswordChar = true;
             // 
             // txtKayitSifreTekrar
             // 
@@ -172,27 +179,20 @@
             Kayitolbtn.UseVisualStyleBackColor = true;
             Kayitolbtn.Click += Kayitolbtn_Click;
             // 
-            // textBox2
+            // txtKSifre
             // 
-            textBox2.Location = new Point(148, 91);
-            textBox2.Name = "textBox2";
-            textBox2.Size = new Size(100, 23);
-            textBox2.TabIndex = 1;
-            textBox2.UseSystemPasswordChar = true;
+            txtKSifre.Location = new Point(148, 91);
+            txtKSifre.Name = "txtKSifre";
+            txtKSifre.Size = new Size(100, 23);
+            txtKSifre.TabIndex = 1;
+            txtKSifre.UseSystemPasswordChar = true;
             // 
-            // textBox1
+            // txtKKadi
             // 
-            textBox1.Location = new Point(148, 42);
-            textBox1.Name = "textBox1";
-            textBox1.Size = new Size(100, 23);
-            textBox1.TabIndex = 0;
-            // 
-            // lblKayit
-            // 
-            lblKayit.Location = new Point(155, 95);
-            lblKayit.Name = "lblKayit";
-            lblKayit.Size = new Size(100, 23);
-            lblKayit.TabIndex = 4;
+            txtKKadi.Location = new Point(148, 42);
+            txtKKadi.Name = "txtKKadi";
+            txtKKadi.Size = new Size(100, 23);
+            txtKKadi.TabIndex = 0;
             // 
             // FormGiris
             // 
@@ -200,12 +200,12 @@
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.FromArgb(30, 30, 46);
             ClientSize = new Size(404, 321);
-            Controls.Add(tabsecim);
+            Controls.Add(TabControlGiris);
             FormBorderStyle = FormBorderStyle.FixedSingle;
             Name = "FormGiris";
             StartPosition = FormStartPosition.CenterScreen;
             Text = "Word Rain - Giriş";
-            tabsecim.ResumeLayout(false);
+            TabControlGiris.ResumeLayout(false);
             tabGiris.ResumeLayout(false);
             tabGiris.PerformLayout();
             tabKayit.ResumeLayout(false);
@@ -215,12 +215,12 @@
 
         #endregion
 
-        private TabControl tabsecim;
+        private TabControl TabControlGiris;
         private TabPage tabGiris;
         private Label txtGirisSifre;
         private Label txtGirisKadi;
         private TabPage tabKayit;
-        private TextBox Girisbtn;
+        private TextBox txtGirisYap;
 
         public TextBox Passbtn { get; private set; }
 
@@ -228,10 +228,10 @@
         private Label txtKayitSifre;
         private Label txtKayitKadi;
         private Button Kayitolbtn;
-        private TextBox textBox2;
-        private TextBox textBox1;
-        private TextBox textBox3;
+        private TextBox txtKSifre;
+        private TextBox txtKKadi;
+        private TextBox txtKSifreTekrar;
         private Label txtKayitSifreTekrar;
-        private TextBox lblKayit;
+        private TextBox txtGSifre;
     }
 }
