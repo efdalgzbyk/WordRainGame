@@ -14,5 +14,20 @@ namespace WordRainGame.Forms
         {
             InitializeComponent();
         }
+
+        private void label2_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void btnGiris_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void Kayitolbtn_Click(object sender, EventArgs e)
+        {
+
+        }
     }
 }
