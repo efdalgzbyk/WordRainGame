@@ -28,12 +28,169 @@
         /// </summary>
         private void InitializeComponent()
         {
-            this.components = new System.ComponentModel.Container();
-            this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(800, 450);
-            this.Text = "FormAna";
+            MenuStrip = new MenuStrip();
+            oYUNToolStripMenuItem = new ToolStripMenuItem();
+            menuCikis = new ToolStripMenuItem();
+            vERILERToolStripMenuItem = new ToolStripMenuItem();
+            menuIstatistik = new ToolStripMenuItem();
+            menuKelimeler = new ToolStripMenuItem();
+            hESAPToolStripMenuItem = new ToolStripMenuItem();
+            menuOturumKapat = new ToolStripMenuItem();
+            menuYeniOyun = new ToolStripMenuItem();
+            lblHosgeldin = new Label();
+            lblRekor = new Label();
+            comboBox1 = new ComboBox();
+            btnOyna = new Button();
+            dgvLiderlik = new DataGridView();
+            MenuStrip.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)dgvLiderlik).BeginInit();
+            SuspendLayout();
+            // 
+            // MenuStrip
+            // 
+            MenuStrip.Items.AddRange(new ToolStripItem[] { oYUNToolStripMenuItem, vERILERToolStripMenuItem, hESAPToolStripMenuItem });
+            MenuStrip.Location = new Point(0, 0);
+            MenuStrip.Name = "MenuStrip";
+            MenuStrip.Size = new Size(784, 24);
+            MenuStrip.TabIndex = 0;
+            MenuStrip.Text = "menuStrip1";
+            // 
+            // oYUNToolStripMenuItem
+            // 
+            oYUNToolStripMenuItem.DropDownItems.AddRange(new ToolStripItem[] { menuYeniOyun, menuCikis });
+            oYUNToolStripMenuItem.Name = "oYUNToolStripMenuItem";
+            oYUNToolStripMenuItem.Size = new Size(52, 20);
+            oYUNToolStripMenuItem.Text = "OYUN";
+            // 
+            // menuCikis
+            // 
+            menuCikis.Name = "menuCikis";
+            menuCikis.Size = new Size(162, 22);
+            menuCikis.Text = "Cikis";
+            // 
+            // vERILERToolStripMenuItem
+            // 
+            vERILERToolStripMenuItem.DropDownItems.AddRange(new ToolStripItem[] { menuIstatistik, menuKelimeler });
+            vERILERToolStripMenuItem.Name = "vERILERToolStripMenuItem";
+            vERILERToolStripMenuItem.Size = new Size(61, 20);
+            vERILERToolStripMenuItem.Text = "VERILER";
+            // 
+            // menuIstatistik
+            // 
+            menuIstatistik.Name = "menuIstatistik";
+            menuIstatistik.Size = new Size(180, 22);
+            menuIstatistik.Text = "İstatistikler & Grafikler";
+            // 
+            // menuKelimeler
+            // 
+            menuKelimeler.Name = "menuKelimeler";
+            menuKelimeler.Size = new Size(180, 22);
+            menuKelimeler.Text = "Kelime Yönetimi";
+            // 
+            // hESAPToolStripMenuItem
+            // 
+            hESAPToolStripMenuItem.DropDownItems.AddRange(new ToolStripItem[] { menuOturumKapat });
+            hESAPToolStripMenuItem.Name = "hESAPToolStripMenuItem";
+            hESAPToolStripMenuItem.Size = new Size(55, 20);
+            hESAPToolStripMenuItem.Text = "HESAP";
+            // 
+            // menuOturumKapat
+            // 
+            menuOturumKapat.Name = "menuOturumKapat";
+            menuOturumKapat.Size = new Size(180, 22);
+            menuOturumKapat.Text = "Oturumu Kapat";
+            // 
+            // menuYeniOyun
+            // 
+            menuYeniOyun.Name = "menuYeniOyun";
+            menuYeniOyun.Size = new Size(162, 22);
+            menuYeniOyun.Text = "Yeni Oyun Baslat";
+            // 
+            // lblHosgeldin
+            // 
+            lblHosgeldin.AutoSize = true;
+            lblHosgeldin.Location = new Point(20, 70);
+            lblHosgeldin.Name = "lblHosgeldin";
+            lblHosgeldin.Size = new Size(70, 15);
+            lblHosgeldin.TabIndex = 1;
+            lblHosgeldin.Text = "Oyuncu Adi";
+            // 
+            // lblRekor
+            // 
+            lblRekor.AutoSize = true;
+            lblRekor.Location = new Point(20, 127);
+            lblRekor.Name = "lblRekor";
+            lblRekor.Size = new Size(85, 15);
+            lblRekor.TabIndex = 2;
+            lblRekor.Text = "En yuksek Skor";
+            // 
+            // comboBox1
+            // 
+            comboBox1.FormattingEnabled = true;
+            comboBox1.Items.AddRange(new object[] { "Kolay", "Orta", "Zor" });
+            comboBox1.Location = new Point(616, 70);
+            comboBox1.Name = "comboBox1";
+            comboBox1.Size = new Size(121, 23);
+            comboBox1.TabIndex = 3;
+            // 
+            // btnOyna
+            // 
+            btnOyna.Location = new Point(642, 153);
+            btnOyna.Name = "btnOyna";
+            btnOyna.Size = new Size(75, 23);
+            btnOyna.TabIndex = 4;
+            btnOyna.Text = "OyunBaslat";
+            btnOyna.UseVisualStyleBackColor = true;
+            // 
+            // dgvLiderlik
+            // 
+            dgvLiderlik.AllowUserToAddRows = false;
+            dgvLiderlik.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
+            dgvLiderlik.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            dgvLiderlik.Location = new Point(249, 70);
+            dgvLiderlik.Name = "dgvLiderlik";
+            dgvLiderlik.ReadOnly = true;
+            dgvLiderlik.Size = new Size(240, 150);
+            dgvLiderlik.TabIndex = 5;
+            // 
+            // FormAna
+            // 
+            AutoScaleDimensions = new SizeF(7F, 15F);
+            AutoScaleMode = AutoScaleMode.Font;
+            ClientSize = new Size(784, 481);
+            Controls.Add(dgvLiderlik);
+            Controls.Add(btnOyna);
+            Controls.Add(comboBox1);
+            Controls.Add(lblRekor);
+            Controls.Add(lblHosgeldin);
+            Controls.Add(MenuStrip);
+            MainMenuStrip = MenuStrip;
+            Name = "FormAna";
+            StartPosition = FormStartPosition.CenterScreen;
+            Text = "Word Rain - Ana Menü";
+            MenuStrip.ResumeLayout(false);
+            MenuStrip.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)dgvLiderlik).EndInit();
+            ResumeLayout(false);
+            PerformLayout();
         }
 
         #endregion
+
+        private MenuStrip MenuStrip;
+        private ToolStripMenuItem oYUNToolStripMenuItem;
+        private ToolStripMenuItem meniYeniOyunToolStripMenuItem;
+        private ToolStripMenuItem vERILERToolStripMenuItem;
+        private ToolStripMenuItem hESAPToolStripMenuItem;
+        private ToolStripMenuItem menuCikis;
+        private ToolStripMenuItem menuIstatistik;
+        private ToolStripMenuItem menuKelimeler;
+        private ToolStripMenuItem menuOturumKapat;
+        private ToolStripMenuItem menuYeniOyun;
+        private Label lblHosgeldin;
+        private Label lblRekor;
+        private ComboBox comboBox1;
+        private Button btnOyna;
+        private DataGridView dgvLiderlik;
     }
 }
