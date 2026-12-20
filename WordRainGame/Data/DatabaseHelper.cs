@@ -13,6 +13,7 @@ namespace WordRainGame.Data
 {
     public class DatabaseHelper
     {
+
         private static readonly string DByolu = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "oyun.db");
         private static readonly string ConnectionString = $"Data Source={DByolu}";
 
@@ -56,6 +57,11 @@ namespace WordRainGame.Data
             
         }
 
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="conn"></param>
         public static void VarsayilanKelimeleriEkle(SqliteConnection conn)
         {
             using var checkCmd = new SqliteCommand("SELECT COUNT(*) FROM Kelimeler", conn);
@@ -87,6 +93,11 @@ namespace WordRainGame.Data
         //kullanici Islemleri....
 
         //Kullanici sifrelerin guvenligi icin SHA256 cevirmeyi 
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="sifre"></param>
+        /// <returns></returns>
         public static string SifreHashle(string sifre)
         {
             byte[] bytes = SHA256.HashData(Encoding.UTF8.GetBytes(sifre));
@@ -96,6 +107,13 @@ namespace WordRainGame.Data
 
 
         //KayitOl fonksiyonun temel hali 2.0
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="kadi"></param>
+        /// <param name="sifre"></param>
+        /// <param name="hata"></param>
+        /// <returns></returns>
         public static bool KayitOl(string kadi, string sifre,out string hata)
         {
             hata = "";
@@ -121,6 +139,12 @@ namespace WordRainGame.Data
 
 
         //GirisYap fonksiyonun temel hali 2.0
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="kadi"></param>
+        /// <param name="sifre"></param>
+        /// <returns></returns>
         public static (bool Basarili , int Id, string KullaniciAdi) GirisYap(string kadi, string sifre)
         {
             //devam edicek....
@@ -138,6 +162,12 @@ namespace WordRainGame.Data
 
 
         //Skor liderlik islemleri...
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="kullaniciId"></param>
+        /// <param name="skor"></param>
+        /// <param name="seviye"></param>
         public static void Skorkaydet(int kullaniciId, int skor, int seviye)
         {
             using var conn = new SqliteConnection(ConnectionString);
@@ -151,6 +181,12 @@ namespace WordRainGame.Data
             cmd.ExecuteNonQuery();
         }
 
+        //Kullanici rekorunu  getirme fonksiyonu
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="kullaniciId"></param>
+        /// <returns></returns>
         public static int KullaniciRekorGetir(int kullaniciId)
         {
             using var conn = new SqliteConnection(ConnectionString);
@@ -160,6 +196,13 @@ namespace WordRainGame.Data
             cmd.Parameters.AddWithValue("@u", kullaniciId);
             return Convert.ToInt32(cmd.ExecuteScalar());
         }
+
+        //En iyi skoru getiren fonksiyon
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="limit"></param>
+        /// <returns></returns>
 
         public static List<SkorKaydi> EnIyiSkorlariGetir(int limit = 10)
         {
@@ -183,7 +226,7 @@ namespace WordRainGame.Data
                     OyuncuAdi = reader.GetString(0),
                     Skor = reader.GetInt32(1),
                     UlasilanSeviye = reader.GetInt32(2),
-                    tarih = reader.GetString(3)
+                    Tarih = reader.GetString(3)
                 });
             }
             return liste;
@@ -191,7 +234,12 @@ namespace WordRainGame.Data
 
 
 
-
+        //Kullanici skorunu getir
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="kullaniciId"></param>
+        /// <returns></returns>
         public static List<SkorKaydi> KullaniciSkorlariniGetir(int kullaniciId)
         {
             var liste = new List<SkorKaydi>();
@@ -214,7 +262,7 @@ namespace WordRainGame.Data
                     OyuncuAdi = reader.GetString(0),
                     Skor = reader.GetInt32(1),
                     UlasilanSeviye = reader.GetInt32(2),
-                    tarih = reader.GetString(3)
+                    Tarih = reader.GetString(3)
                 });
             }
             return liste;
@@ -223,6 +271,12 @@ namespace WordRainGame.Data
 
 
         //Kelime CRUD Islemleri...
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="zorluk"></param>
+        /// <returns></returns>
         public static List<string> KelimeleriGetir(string zorluk)
         {
             var liste = new List<string>();
@@ -242,7 +296,88 @@ namespace WordRainGame.Data
         }
 
         //Kelimeler getir ekle sil fonksiyonalri eklenecektir....
+        
 
+        public static DataTable TumKelimleriGetir()
+        {
+            var dt = new DataTable();
+            dt.Columns.Add("Id", typeof(int));
+            dt.Columns.Add("Metin", typeof(string));
+            dt.Columns.Add("Zorluk", typeof(string));
+
+            using var conn = new SqliteConnection(ConnectionString);
+            conn.Open();
+            using var cmd = new SqliteCommand("SELECT Id, Metin, Zorluk FROM Kelimeler ORDER BY Zorluk, Metin", conn);
+            using var reader = cmd.ExecuteReader();
+            while (reader.Read())
+            {
+                dt.Rows.Add(reader.GetInt32(0), reader.GetString(1), reader.GetString(2));
+            }
+            return dt;
+        }
+
+
+        //Kelime islemleri
+
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="metin"></param>
+        /// <param name="zorluk"></param>
+        /// <returns></returns>
+        /// 
+
+        public static bool KelimeEkle(string metin , string zorluk)
+        {
+            try
+            {
+                using var conn = new SqliteConnection(ConnectionString);
+                conn.Open();
+                using var cmd = new SqliteCommand("INSERT INTO Kelimeler (Metin, Zorluk) VALUES (@m, @z)", conn);
+                cmd.Parameters.AddWithValue("@m", metin.Trim().ToLower());
+                cmd.Parameters.AddWithValue("@z", zorluk);
+                cmd.ExecuteNonQuery();
+                return true;
+
+            }
+            catch (SqliteException)
+            {
+                return false;
+            }
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="id"></param>
+        /// <param name="metin"></param>
+        /// <param name="zorluk"></param>
+        /// 
+        public static void KelimeGuncelle(int id, string metin , string zorluk)
+        {
+            using var conn = new SqliteConnection(ConnectionString);
+            conn.Open();
+            using var cmd = new SqliteCommand("UPDATE Kelimeler SET Metin = @m, Zorluk = @z WHERE Id = @id", conn);
+            cmd.Parameters.AddWithValue("@m", metin.Trim().ToLower());
+            cmd.Parameters.AddWithValue("@z", zorluk);
+            cmd.Parameters.AddWithValue("@id", id);
+            cmd.ExecuteNonQuery();
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="id"></param>
+        /// 
+        public static void KelimeSil(int id)
+        {
+            using var conn = new SqliteConnection(ConnectionString);
+            conn.Open();
+            using var cmd = new SqliteCommand("DELETE FROM Kelimeler WHERE Id = @id", conn);
+            cmd.Parameters.AddWithValue("@id", id);
+            cmd.ExecuteNonQuery();
+        }
 
 
     }

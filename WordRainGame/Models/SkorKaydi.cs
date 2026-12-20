@@ -10,6 +10,6 @@ namespace WordRainGame.Models
         public string OyuncuAdi { get; set; } = string.Empty;
         public int Skor { get; set; }
         public int UlasilanSeviye { get; set; }
-        public string tarih { get; set; } = string.Empty;
+        public string Tarih { get; set; } = string.Empty;
     }
 }
