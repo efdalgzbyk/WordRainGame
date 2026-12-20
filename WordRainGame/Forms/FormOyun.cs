@@ -5,12 +5,13 @@ using System.Data;
 using System.Drawing;
 using System.Text;
 using System.Windows.Forms;
+using WordRainGame.Models;
 
 namespace WordRainGame.Forms
 {
     public partial class FormOyun : Form
     {
-        public FormOyun()
+        public FormOyun(OturumBilgisi _oturum,string Zorluk)
         {
             InitializeComponent();
         }

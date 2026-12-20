@@ -30,16 +30,16 @@
         {
             MenuStrip = new MenuStrip();
             oYUNToolStripMenuItem = new ToolStripMenuItem();
+            menuYeniOyun = new ToolStripMenuItem();
             menuCikis = new ToolStripMenuItem();
             vERILERToolStripMenuItem = new ToolStripMenuItem();
             menuIstatistik = new ToolStripMenuItem();
             menuKelimeler = new ToolStripMenuItem();
             hESAPToolStripMenuItem = new ToolStripMenuItem();
             menuOturumKapat = new ToolStripMenuItem();
-            menuYeniOyun = new ToolStripMenuItem();
             lblHosgeldin = new Label();
             lblRekor = new Label();
-            comboBox1 = new ComboBox();
+            cmbZorluk = new ComboBox();
             btnOyna = new Button();
             dgvLiderlik = new DataGridView();
             MenuStrip.SuspendLayout();
@@ -62,11 +62,19 @@
             oYUNToolStripMenuItem.Size = new Size(52, 20);
             oYUNToolStripMenuItem.Text = "OYUN";
             // 
+            // menuYeniOyun
+            // 
+            menuYeniOyun.Name = "menuYeniOyun";
+            menuYeniOyun.Size = new Size(180, 22);
+            menuYeniOyun.Text = "Yeni Oyun Baslat";
+            menuYeniOyun.Click += menuYeniOyun_Click;
+            // 
             // menuCikis
             // 
             menuCikis.Name = "menuCikis";
-            menuCikis.Size = new Size(162, 22);
+            menuCikis.Size = new Size(180, 22);
             menuCikis.Text = "Cikis";
+            menuCikis.Click += menuCikis_Click;
             // 
             // vERILERToolStripMenuItem
             // 
@@ -80,12 +88,14 @@
             menuIstatistik.Name = "menuIstatistik";
             menuIstatistik.Size = new Size(180, 22);
             menuIstatistik.Text = "İstatistikler & Grafikler";
+            menuIstatistik.Click += menuIstatistik_Click;
             // 
             // menuKelimeler
             // 
             menuKelimeler.Name = "menuKelimeler";
             menuKelimeler.Size = new Size(180, 22);
             menuKelimeler.Text = "Kelime Yönetimi";
+            menuKelimeler.Click += menuKelimeler_Click;
             // 
             // hESAPToolStripMenuItem
             // 
@@ -99,12 +109,7 @@
             menuOturumKapat.Name = "menuOturumKapat";
             menuOturumKapat.Size = new Size(180, 22);
             menuOturumKapat.Text = "Oturumu Kapat";
-            // 
-            // menuYeniOyun
-            // 
-            menuYeniOyun.Name = "menuYeniOyun";
-            menuYeniOyun.Size = new Size(162, 22);
-            menuYeniOyun.Text = "Yeni Oyun Baslat";
+            menuOturumKapat.Click += menuOturumKapat_Click;
             // 
             // lblHosgeldin
             // 
@@ -124,14 +129,14 @@
             lblRekor.TabIndex = 2;
             lblRekor.Text = "En yuksek Skor";
             // 
-            // comboBox1
+            // cmbZorluk
             // 
-            comboBox1.FormattingEnabled = true;
-            comboBox1.Items.AddRange(new object[] { "Kolay", "Orta", "Zor" });
-            comboBox1.Location = new Point(616, 70);
-            comboBox1.Name = "comboBox1";
-            comboBox1.Size = new Size(121, 23);
-            comboBox1.TabIndex = 3;
+            cmbZorluk.FormattingEnabled = true;
+            cmbZorluk.Items.AddRange(new object[] { "Kolay", "Orta", "Zor" });
+            cmbZorluk.Location = new Point(616, 70);
+            cmbZorluk.Name = "cmbZorluk";
+            cmbZorluk.Size = new Size(121, 23);
+            cmbZorluk.TabIndex = 3;
             // 
             // btnOyna
             // 
@@ -141,6 +146,7 @@
             btnOyna.TabIndex = 4;
             btnOyna.Text = "OyunBaslat";
             btnOyna.UseVisualStyleBackColor = true;
+            btnOyna.Click += btnOyna_Click;
             // 
             // dgvLiderlik
             // 
@@ -160,7 +166,7 @@
             ClientSize = new Size(784, 481);
             Controls.Add(dgvLiderlik);
             Controls.Add(btnOyna);
-            Controls.Add(comboBox1);
+            Controls.Add(cmbZorluk);
             Controls.Add(lblRekor);
             Controls.Add(lblHosgeldin);
             Controls.Add(MenuStrip);
@@ -168,6 +174,7 @@
             Name = "FormAna";
             StartPosition = FormStartPosition.CenterScreen;
             Text = "Word Rain - Ana Menü";
+            Load += FormAna_Load;
             MenuStrip.ResumeLayout(false);
             MenuStrip.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)dgvLiderlik).EndInit();
@@ -189,7 +196,7 @@
         private ToolStripMenuItem menuYeniOyun;
         private Label lblHosgeldin;
         private Label lblRekor;
-        private ComboBox comboBox1;
+        private ComboBox cmbZorluk;
         private Button btnOyna;
         private DataGridView dgvLiderlik;
     }
