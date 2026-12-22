@@ -53,7 +53,7 @@ namespace WordRainGame.Forms
 
         private void menuIstatistik_Click(object sender, EventArgs e)
         {
-            FormIstatistik formIstatistik = new FormIstatistik();
+            FormIstatistik formIstatistik = new FormIstatistik(_oturum);
             formIstatistik.ShowDialog();
         }
 

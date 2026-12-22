@@ -1,5 +1,4 @@
-﻿using DevExpress.Entity.Model.Metadata;
-using Microsoft.Data.Sqlite;
+﻿using Microsoft.Data.Sqlite;
 using System;
 using System.Collections.Generic;
 using System.Data;
@@ -26,7 +25,7 @@ namespace WordRainGame.Data
 
             //Sorgu tablolarini olusturuyoruz...
             string tabloSorgualari = @"
-                CREATE TABLE IF NOT EXISTS kullanicilar(
+                CREATE TABLE IF NOT EXISTS Kullanicilar(
                     Id INTEGER PRIMARY KEY AUTOINCREMENT,
                     KullaniciAdi TEXT NOT NULL UNIQUE,
                     SifreHash TEXT NOT NULL,
@@ -66,7 +65,7 @@ namespace WordRainGame.Data
         {
             using var checkCmd = new SqliteCommand("SELECT COUNT(*) FROM Kelimeler", conn);
             long adet = (long)(checkCmd.ExecuteScalar() ?? 0);
-            if (adet < 0) return;
+            if (adet > 0) return;
 
             var kelimeler = new(string metin,string Zorluk)[]
             {
@@ -92,9 +91,8 @@ namespace WordRainGame.Data
 
         //kullanici Islemleri....
 
-        //Kullanici sifrelerin guvenligi icin SHA256 cevirmeyi 
         /// <summary>
-        /// 
+        /// Kullanici sifrelerin guvenligi icin SHA256 cevirmeyi 
         /// </summary>
         /// <param name="sifre"></param>
         /// <returns></returns>
@@ -106,9 +104,8 @@ namespace WordRainGame.Data
 
 
 
-        //KayitOl fonksiyonun temel hali 2.0
         /// <summary>
-        /// 
+        /// KayitOl fonksiyonun temel hali 2.0
         /// </summary>
         /// <param name="kadi"></param>
         /// <param name="sifre"></param>
@@ -138,9 +135,9 @@ namespace WordRainGame.Data
 
 
 
-        //GirisYap fonksiyonun temel hali 2.0
+     
         /// <summary>
-        /// 
+        /// GirisYap fonksiyonun temel hali 2.0
         /// </summary>
         /// <param name="kadi"></param>
         /// <param name="sifre"></param>
@@ -161,9 +158,9 @@ namespace WordRainGame.Data
         }
 
 
-        //Skor liderlik islemleri...
+
         /// <summary>
-        /// 
+        /// Skor liderlik islemleri...
         /// </summary>
         /// <param name="kullaniciId"></param>
         /// <param name="skor"></param>
@@ -181,9 +178,9 @@ namespace WordRainGame.Data
             cmd.ExecuteNonQuery();
         }
 
-        //Kullanici rekorunu  getirme fonksiyonu
+
         /// <summary>
-        /// 
+        /// Kullanici rekorunu  getirme fonksiyonu
         /// </summary>
         /// <param name="kullaniciId"></param>
         /// <returns></returns>
@@ -197,9 +194,9 @@ namespace WordRainGame.Data
             return Convert.ToInt32(cmd.ExecuteScalar());
         }
 
-        //En iyi skoru getiren fonksiyon
+        
         /// <summary>
-        /// 
+        /// En iyi skoru getiren fonksiyon
         /// </summary>
         /// <param name="limit"></param>
         /// <returns></returns>
@@ -217,7 +214,7 @@ namespace WordRainGame.Data
                 LIMIT @limit";
 
             using var cmd = new SqliteCommand(sql,conn);
-            cmd.Parameters.AddWithValue("@Limit", limit);
+            cmd.Parameters.AddWithValue("@limit", limit);
             using var reader = cmd.ExecuteReader();
             while (reader.Read())
             {

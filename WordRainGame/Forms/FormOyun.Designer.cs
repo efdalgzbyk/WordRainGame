@@ -30,16 +30,16 @@
         {
             components = new System.ComponentModel.Container();
             pnlUst = new Panel();
-            lblSkor = new Label();
-            lblSeviye = new Label();
-            lblcan = new Label();
             btnDuraklat = new Button();
+            lblcan = new Label();
+            lblSeviye = new Label();
+            lblSkor = new Label();
             pnlOyunAlani = new Panel();
-            pnlAlt = new Panel();
             pnlTehlikeCizgisi = new Panel();
+            pnlAlt = new Panel();
+            txtGiris = new TextBox();
             tmrUret = new System.Windows.Forms.Timer(components);
             tmrHareket = new System.Windows.Forms.Timer(components);
-            txtGiris = new TextBox();
             pnlUst.SuspendLayout();
             pnlOyunAlani.SuspendLayout();
             pnlAlt.SuspendLayout();
@@ -59,23 +59,15 @@
             pnlUst.Size = new Size(884, 50);
             pnlUst.TabIndex = 0;
             // 
-            // lblSkor
+            // btnDuraklat
             // 
-            lblSkor.AutoSize = true;
-            lblSkor.Location = new Point(37, 16);
-            lblSkor.Name = "lblSkor";
-            lblSkor.Size = new Size(42, 15);
-            lblSkor.TabIndex = 0;
-            lblSkor.Text = "Skor: 0";
-            // 
-            // lblSeviye
-            // 
-            lblSeviye.AutoSize = true;
-            lblSeviye.Location = new Point(275, 16);
-            lblSeviye.Name = "lblSeviye";
-            lblSeviye.Size = new Size(92, 15);
-            lblSeviye.TabIndex = 1;
-            lblSeviye.Text = "Seviye: 1 (Kolay)";
+            btnDuraklat.Location = new Point(774, 12);
+            btnDuraklat.Name = "btnDuraklat";
+            btnDuraklat.Size = new Size(98, 23);
+            btnDuraklat.TabIndex = 3;
+            btnDuraklat.Text = "Duraklat (P)";
+            btnDuraklat.UseVisualStyleBackColor = true;
+            btnDuraklat.Click += btnDuraklat_Click;
             // 
             // lblcan
             // 
@@ -87,15 +79,23 @@
             lblcan.TabIndex = 2;
             lblcan.Text = "Can: ♥♥♥♥♥";
             // 
-            // btnDuraklat
+            // lblSeviye
             // 
-            btnDuraklat.Location = new Point(774, 12);
-            btnDuraklat.Name = "btnDuraklat";
-            btnDuraklat.Size = new Size(98, 23);
-            btnDuraklat.TabIndex = 3;
-            btnDuraklat.Text = "Duraklat (P)";
-            btnDuraklat.UseVisualStyleBackColor = true;
-            btnDuraklat.Click += btnDuraklat_Click;
+            lblSeviye.AutoSize = true;
+            lblSeviye.Location = new Point(263, 16);
+            lblSeviye.Name = "lblSeviye";
+            lblSeviye.Size = new Size(92, 15);
+            lblSeviye.TabIndex = 1;
+            lblSeviye.Text = "Seviye: 1 (Kolay)";
+            // 
+            // lblSkor
+            // 
+            lblSkor.AutoSize = true;
+            lblSkor.Location = new Point(37, 16);
+            lblSkor.Name = "lblSkor";
+            lblSkor.Size = new Size(42, 15);
+            lblSkor.TabIndex = 0;
+            lblSkor.Text = "Skor: 0";
             // 
             // pnlOyunAlani
             // 
@@ -106,6 +106,16 @@
             pnlOyunAlani.Name = "pnlOyunAlani";
             pnlOyunAlani.Size = new Size(884, 531);
             pnlOyunAlani.TabIndex = 1;
+            // 
+            // pnlTehlikeCizgisi
+            // 
+            pnlTehlikeCizgisi.BackColor = Color.FromArgb(255, 85, 85);
+            pnlTehlikeCizgisi.Dock = DockStyle.Bottom;
+            pnlTehlikeCizgisi.Location = new Point(0, 462);
+            pnlTehlikeCizgisi.MaximumSize = new Size(0, 4);
+            pnlTehlikeCizgisi.Name = "pnlTehlikeCizgisi";
+            pnlTehlikeCizgisi.Size = new Size(884, 4);
+            pnlTehlikeCizgisi.TabIndex = 1;
             // 
             // pnlAlt
             // 
@@ -118,15 +128,15 @@
             pnlAlt.Size = new Size(884, 65);
             pnlAlt.TabIndex = 0;
             // 
-            // pnlTehlikeCizgisi
+            // txtGiris
             // 
-            pnlTehlikeCizgisi.BackColor = Color.FromArgb(255, 85, 85);
-            pnlTehlikeCizgisi.Dock = DockStyle.Bottom;
-            pnlTehlikeCizgisi.Location = new Point(0, 462);
-            pnlTehlikeCizgisi.MaximumSize = new Size(0, 4);
-            pnlTehlikeCizgisi.Name = "pnlTehlikeCizgisi";
-            pnlTehlikeCizgisi.Size = new Size(884, 4);
-            pnlTehlikeCizgisi.TabIndex = 1;
+            txtGiris.Font = new Font("Segoe UI", 16F);
+            txtGiris.Location = new Point(385, 6);
+            txtGiris.Name = "txtGiris";
+            txtGiris.Size = new Size(100, 36);
+            txtGiris.TabIndex = 0;
+            txtGiris.TextChanged += txtGiris_TextChanged;
+            txtGiris.KeyDown += txtGiris_KeyDown;
             // 
             // tmrUret
             // 
@@ -137,16 +147,6 @@
             // 
             tmrHareket.Interval = 40;
             tmrHareket.Tick += tmrHareket_Tick;
-            // 
-            // txtGiris
-            // 
-            txtGiris.Font = new Font("Segoe UI", 16F);
-            txtGiris.Location = new Point(385, 6);
-            txtGiris.Name = "txtGiris";
-            txtGiris.Size = new Size(100, 36);
-            txtGiris.TabIndex = 0;
-            txtGiris.TextChanged += txtGiris_TextChanged;
-            txtGiris.KeyDown += txtGiris_KeyDown;
             // 
             // FormOyun
             // 

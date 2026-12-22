@@ -165,9 +165,9 @@
             txtKayitKadi.AutoSize = true;
             txtKayitKadi.Location = new Point(45, 50);
             txtKayitKadi.Name = "txtKayitKadi";
-            txtKayitKadi.Size = new Size(38, 15);
+            txtKayitKadi.Size = new Size(29, 15);
             txtKayitKadi.TabIndex = 3;
-            txtKayitKadi.Text = "label1";
+            txtKayitKadi.Text = "Isim";
             // 
             // Kayitolbtn
             // 

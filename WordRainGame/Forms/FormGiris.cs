@@ -22,8 +22,8 @@ namespace WordRainGame.Forms
         private void btnGiris_Click(object sender, EventArgs e)
         {
             // Girilen bilgileri tutariz...
-            string kadi = txtGirisKadi.Text.Trim();
-            string sifre = txtGirisSifre.Text.Trim();
+            string kadi = txtGirisYap.Text.Trim();
+            string sifre = txtGSifre.Text.Trim();
 
             //Eger bos kalirsa uyari dondur..
             if(string.IsNullOrWhiteSpace(kadi) || string.IsNullOrWhiteSpace(sifre))
@@ -57,9 +57,9 @@ namespace WordRainGame.Forms
         private void Kayitolbtn_Click(object sender, EventArgs e)
         {
             //kayit bilgileri almak....
-            string kadi = txtKayitKadi.Text.Trim();
-            string sifre = txtKayitSifre.Text;
-            string sifreTekrar = txtKayitSifreTekrar.Text;
+            string kadi = txtKKadi.Text.Trim();
+            string sifre = txtKSifre.Text;
+            string sifreTekrar = txtKSifreTekrar.Text;
 
             //Hata mesaji dondur..
             if(string.IsNullOrWhiteSpace(kadi) || string.IsNullOrWhiteSpace(sifre) || string.IsNullOrWhiteSpace(sifreTekrar))
@@ -79,6 +79,8 @@ namespace WordRainGame.Forms
                 MessageBox.Show("Şifre en az 4 karakter olmalıdır.", "Uyarı", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
             }
+
+            // sifre dogru aliniyormu deBug : MessageBox.Show($"Şifre: [{sifre}] (Uzunluk: {sifre.Length})\nTekrar: [{sifreTekrar}] (Uzunluk: {sifreTekrar.Length})");
             if (sifre != sifreTekrar)
             {
                 MessageBox.Show("Şifreler birbiriyle eşleşmiyor.", "Uyarı", MessageBoxButtons.OK, MessageBoxIcon.Warning);
@@ -92,7 +94,7 @@ namespace WordRainGame.Forms
                 MessageBox.Show("Kayıt başarılı! Şimdi giriş yapabilirsiniz.", "Tebrikler", MessageBoxButtons.OK, MessageBoxIcon.Information);
 
                 //Kullanici yi giris yap kismina yonlendirip adini dolduralim..
-                txtGirisKadi.Text = kadi;
+                txtGirisYap.Text = kadi;
                 txtGSifre.Clear();
                 txtKKadi.Clear();
                 txtKSifre.Clear();

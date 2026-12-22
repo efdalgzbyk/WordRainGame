@@ -9,12 +9,15 @@ namespace WordRainGame.Models
         public int KullaniciId { get; set; }
         public string KullaniciAdi { get; set; }
 
-        //Burda Tanimlama yapiyoruz...
-        public OturumBilgisi(int KullaniciId,string KullaniciAdi)
+        /// <summary>
+        /// Kullanıcı kimliği ve kullanıcı adı ile oturum bilgisini başlatır.
+        /// </summary>
+        /// <param name="kullaniciId">Oturuma ait kullanıcı kimliği.</param>
+        /// <param name="kullaniciAdi">Oturumu açan kullanıcının adı.</param>
+        public OturumBilgisi(int kullaniciId, string kullaniciAdi)
         {
-            KullaniciId = KullaniciId;
-            KullaniciAdi = KullaniciAdi;
-
+            KullaniciId = kullaniciId;
+            KullaniciAdi = kullaniciAdi;
         }
     }
 }

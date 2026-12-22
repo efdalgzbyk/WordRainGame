@@ -29,13 +29,15 @@
         private void InitializeComponent()
         {
             panel1 = new Panel();
-            txtKelime = new TextBox();
-            cmbZorluk = new ComboBox();
-            btnEkle = new Button();
-            btnGuncelle = new Button();
-            btnSil = new Button();
             btnTopluYukle = new Button();
+            btnSil = new Button();
+            btnGuncelle = new Button();
+            btnEkle = new Button();
+            cmbZorluk = new ComboBox();
+            txtKelime = new TextBox();
+            dgvKelimeler = new DataGridView();
             panel1.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)dgvKelimeler).BeginInit();
             SuspendLayout();
             // 
             // panel1
@@ -52,12 +54,45 @@
             panel1.Size = new Size(644, 100);
             panel1.TabIndex = 0;
             // 
-            // txtKelime
+            // btnTopluYukle
             // 
-            txtKelime.Location = new Point(12, 12);
-            txtKelime.Name = "txtKelime";
-            txtKelime.Size = new Size(100, 23);
-            txtKelime.TabIndex = 0;
+            btnTopluYukle.Location = new Point(495, 59);
+            btnTopluYukle.Name = "btnTopluYukle";
+            btnTopluYukle.Size = new Size(137, 23);
+            btnTopluYukle.TabIndex = 5;
+            btnTopluYukle.Text = ".txt Dosyasından Yükle";
+            btnTopluYukle.UseVisualStyleBackColor = true;
+            btnTopluYukle.Click += btnTopluYukle_Click;
+            // 
+            // btnSil
+            // 
+            btnSil.Location = new Point(399, 59);
+            btnSil.Name = "btnSil";
+            btnSil.Size = new Size(75, 23);
+            btnSil.TabIndex = 4;
+            btnSil.Text = "Sil";
+            btnSil.UseVisualStyleBackColor = true;
+            btnSil.Click += btnSil_Click;
+            // 
+            // btnGuncelle
+            // 
+            btnGuncelle.Location = new Point(522, 12);
+            btnGuncelle.Name = "btnGuncelle";
+            btnGuncelle.Size = new Size(75, 23);
+            btnGuncelle.TabIndex = 3;
+            btnGuncelle.Text = "Guncelle";
+            btnGuncelle.UseVisualStyleBackColor = true;
+            btnGuncelle.Click += btnGuncelle_Click;
+            // 
+            // btnEkle
+            // 
+            btnEkle.Location = new Point(399, 12);
+            btnEkle.Name = "btnEkle";
+            btnEkle.Size = new Size(75, 23);
+            btnEkle.TabIndex = 2;
+            btnEkle.Text = "Ekle";
+            btnEkle.UseVisualStyleBackColor = true;
+            btnEkle.Click += btnEkle_Click;
             // 
             // cmbZorluk
             // 
@@ -69,41 +104,26 @@
             cmbZorluk.Size = new Size(121, 23);
             cmbZorluk.TabIndex = 1;
             // 
-            // btnEkle
+            // txtKelime
             // 
-            btnEkle.Location = new Point(399, 12);
-            btnEkle.Name = "btnEkle";
-            btnEkle.Size = new Size(75, 23);
-            btnEkle.TabIndex = 2;
-            btnEkle.Text = "Ekle";
-            btnEkle.UseVisualStyleBackColor = true;
+            txtKelime.Location = new Point(12, 12);
+            txtKelime.Name = "txtKelime";
+            txtKelime.Size = new Size(100, 23);
+            txtKelime.TabIndex = 0;
             // 
-            // btnGuncelle
+            // dgvKelimeler
             // 
-            btnGuncelle.Location = new Point(522, 12);
-            btnGuncelle.Name = "btnGuncelle";
-            btnGuncelle.Size = new Size(75, 23);
-            btnGuncelle.TabIndex = 3;
-            btnGuncelle.Text = "Guncelle";
-            btnGuncelle.UseVisualStyleBackColor = true;
-            // 
-            // btnSil
-            // 
-            btnSil.Location = new Point(399, 59);
-            btnSil.Name = "btnSil";
-            btnSil.Size = new Size(75, 23);
-            btnSil.TabIndex = 4;
-            btnSil.Text = "Sil";
-            btnSil.UseVisualStyleBackColor = true;
-            // 
-            // btnTopluYukle
-            // 
-            btnTopluYukle.Location = new Point(495, 59);
-            btnTopluYukle.Name = "btnTopluYukle";
-            btnTopluYukle.Size = new Size(137, 23);
-            btnTopluYukle.TabIndex = 5;
-            btnTopluYukle.Text = ".txt Dosyasından Yükle";
-            btnTopluYukle.UseVisualStyleBackColor = true;
+            dgvKelimeler.AllowUserToAddRows = false;
+            dgvKelimeler.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
+            dgvKelimeler.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            dgvKelimeler.Location = new Point(12, 106);
+            dgvKelimeler.MultiSelect = false;
+            dgvKelimeler.Name = "dgvKelimeler";
+            dgvKelimeler.ReadOnly = true;
+            dgvKelimeler.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
+            dgvKelimeler.Size = new Size(240, 323);
+            dgvKelimeler.TabIndex = 1;
+            dgvKelimeler.CellClick += dgvKelimeler_CellClick;
             // 
             // FormKelimeler
             // 
@@ -111,12 +131,15 @@
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.FromArgb(30, 30, 46);
             ClientSize = new Size(644, 441);
+            Controls.Add(dgvKelimeler);
             Controls.Add(panel1);
             Name = "FormKelimeler";
             StartPosition = FormStartPosition.CenterScreen;
             Text = "Word Rain - Kelime Yönetimi";
+            Load += FormKelimeler_Load;
             panel1.ResumeLayout(false);
             panel1.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)dgvKelimeler).EndInit();
             ResumeLayout(false);
         }
 
@@ -129,5 +152,6 @@
         private Button btnEkle;
         private ComboBox cmbZorluk;
         private TextBox txtKelime;
+        private DataGridView dgvKelimeler;
     }
 }

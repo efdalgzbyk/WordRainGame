@@ -84,7 +84,7 @@ namespace WordRainGame.Forms
         private void ArayuzuGuncelle()
         {
             lblSkor.Text = $"Skor {_skor}";
-            lblSeviye.Text = $"Seviye: {_seviye} ({_baslangicZorluk}";
+            lblSeviye.Text = $"Seviye: {_seviye} ({_baslangicZorluk})";
             lblcan.Text = "Can: " + new string('♥', Math.Max(0, _can));
         }
 
@@ -103,12 +103,18 @@ namespace WordRainGame.Forms
             };
 
             pnlOyunAlani.Controls.Add(lbl);
+            lbl.PerformLayout();
+
+            int maxX = Math.Max(10, pnlOyunAlani.Width - lbl.Width - 20);
+            lbl.Location = new Point(_rnd.Next(10, maxX), 0);
+
+            _aktifKelimeler.Add(lbl);
         }
 
         private void SeviyeKontrol()
         {
             //Her 10 dogru kelimeden zorluk +1 olcak
-            if (_skor > 10 && _skor%10 == 0)
+            if (_skor > 0 && _skor % 10 == 0)
             {
                 _seviye++;
                 _dusmeHizi++;
@@ -171,7 +177,7 @@ namespace WordRainGame.Forms
         private void txtGiris_KeyDown(object sender, KeyEventArgs e)
         {
 
-            if (e.KeyCode == Keys.Enter || e.KeyCode == Keys.Space)
+            if (e.KeyCode == Keys.Enter || e.KeyCode == Keys.Enter)
             {
                 e.SuppressKeyPress = true;
                 string yazilan = txtGiris.Text.Trim();
@@ -246,8 +252,8 @@ namespace WordRainGame.Forms
             }
             else
             {
-                tmrUret.Stop();
-                tmrHareket.Stop();
+                tmrUret.Start();
+                tmrHareket.Start();
                 txtGiris.Enabled = true;
                 txtGiris.Focus();
                 btnDuraklat.Text = "Duraklat (p)";
