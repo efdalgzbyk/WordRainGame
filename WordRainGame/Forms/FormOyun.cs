@@ -71,14 +71,15 @@ namespace WordRainGame.Forms
                 _kelimeHavuzu = new List<string> { "kod", "veri", "yazilim", "oyun", "klavye", "ekran" };
             
             ArayuzuGuncelle();
-            txtGiris.Focus(); //Focus() fonk imleci txtbox a tasir..
+
+            //Gorunur olmayan bir kontol oldugu icin Focus() parametersi false doner ve odklanma uygulanmaz. 
+            //ActiveControl özelliği, form ekrana geldiğinde imlecin doğrudan txtGiris kutusuna gitmesini sağlar
+            this.ActiveControl = txtGiris; //Focus()..ActiveControl fonk imleci txtbox a tasir.. 
+            
 
             YeniKelimelerUret(); // Oyun basladiginda ilk kelimeler gelsin 
             tmrUret.Start();
             tmrHareket.Start();
-
-
-    
         }
 
         private void ArayuzuGuncelle()
@@ -208,6 +209,10 @@ namespace WordRainGame.Forms
             YeniKelimelerUret();
         }
 
+
+        /// <summary>
+        /// Burdaki fonksiyon kelimelerin asagi dogru inmesini sagliyor
+        /// </summary>
         private void tmrHareket_Tick(object sender, EventArgs e)
         {
             int altsinir = pnlOyunAlani.Height - pnlTehlikeCizgisi.Height;

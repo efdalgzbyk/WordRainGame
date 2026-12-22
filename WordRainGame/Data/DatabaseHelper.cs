@@ -231,11 +231,11 @@ namespace WordRainGame.Data
 
 
 
-        //Kullanici skorunu getir
+
         /// <summary>
-        /// 
+        /// //Kullanici skorunu getir
         /// </summary>
-        /// <param name="kullaniciId"></param>
+        /// <param name="kullaniciId">Kullanici id yi getirir</param>
         /// <returns></returns>
         public static List<SkorKaydi> KullaniciSkorlariniGetir(int kullaniciId)
         {
@@ -270,9 +270,9 @@ namespace WordRainGame.Data
         //Kelime CRUD Islemleri...
 
         /// <summary>
-        /// 
+        /// Kelimeleri ceker
         /// </summary>
-        /// <param name="zorluk"></param>
+        /// <param name="zorluk">Kelimelrin zorluklarini ceker</param>
         /// <returns></returns>
         public static List<string> KelimeleriGetir(string zorluk)
         {
@@ -318,7 +318,7 @@ namespace WordRainGame.Data
 
 
         /// <summary>
-        /// 
+        /// Kelime ekleme fonksiyonu
         /// </summary>
         /// <param name="metin"></param>
         /// <param name="zorluk"></param>
@@ -345,7 +345,7 @@ namespace WordRainGame.Data
         }
 
         /// <summary>
-        /// 
+        /// Kelime Guncelleme fonksiyonu
         /// </summary>
         /// <param name="id"></param>
         /// <param name="metin"></param>
@@ -363,7 +363,7 @@ namespace WordRainGame.Data
         }
 
         /// <summary>
-        /// 
+        /// Kelime silme fonksiyonu
         /// </summary>
         /// <param name="id"></param>
         /// 
